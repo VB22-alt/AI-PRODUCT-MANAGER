@@ -1,0 +1,29 @@
+{
+  "user_story": "As a ShopSphere customer, I want to receive proactive notifications when my order is delayed, so that I stay informed about schedule changes without having to manually check the tracking page.",
+  "persona": "ShopSphere customer",
+  "benefit": "To stay informed about unexpected changes to delivery timing without having to repeatedly check the order tracking page manually.",
+  "acceptance_criteria": [
+    "When a carrier or fulfillment system updates an order's estimated delivery date to a later date, a delay notification is automatically sent to the customer.",
+    "The delay notification must contain the order number, the original estimated delivery date, the revised estimated delivery date (if available), and a link to the order tracking page.",
+    "The order tracking page must be updated to display the delayed status concurrently with the notification dispatch.",
+    "If an order is delayed multiple times, a new notification is triggered for each subsequent date change.",
+    "Delay notifications must be delivered as transactional messages regardless of the customer's marketing communication preferences."
+  ],
+  "edge_cases": [
+    "The shipping carrier marks the package as delayed but does not provide a new estimated delivery date.",
+    "An order contains multiple shipments/packages where only one package experiences a delay.",
+    "A delay event is reported after the package was already scanned as out for delivery.",
+    "Multiple status updates indicating delays are received in rapid succession within a short time window."
+  ],
+  "assumptions": [
+    "ShopSphere receives automated tracking data or webhooks from integrated logistics carriers.",
+    "ShopSphere possesses an existing transactional notification delivery system (e.g., email or SMS).",
+    "The existing tracking page is already technically capable of displaying revised delivery dates."
+  ],
+  "open_questions": [
+    "Which notification channels should be supported in the initial release (e.g., email, SMS, push notifications)?",
+    "What is the minimum schedule slip that qualifies as a delay requiring notification (e.g., any slip past the original delivery window vs. a specific threshold like 24 hours)?",
+    "Should customers have granular control to opt out of delivery delay alerts specifically?",
+    "Should we implement a cooldown period to prevent multiple notifications if a carrier updates the estimated delivery date several times in one day?"
+  ]
+}

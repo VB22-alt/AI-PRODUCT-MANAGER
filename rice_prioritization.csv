@@ -1,0 +1,5 @@
+rank,feature,reach,impact,confidence_percent,effort,confidence,rice_score
+1,Simplified checkout,800,2.0,90,6.0,0.9,240.0
+2,Accurate delivery tracking,500,2.0,80,4.0,0.8,200.0
+3,Price-drop alerts,400,1.5,70,3.0,0.7,140.0
+4,Wishlist functionality,300,1.0,90,2.0,0.9,135.0
